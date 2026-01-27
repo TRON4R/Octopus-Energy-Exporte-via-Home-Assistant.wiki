@@ -1,5 +1,3 @@
-2. Automation täglicher Export Verbräuche variabler Netzentgelte (Modul 3) via Verbrauchszähler
-
 Wer das Modul 3 nach $ 14a EnWG aktiviert hat, der profitiert von variablen Netztentgelten. Diese verrechnet der Netzbetreiber (VNB) über den Stromanbieter (Lieferanten) mit dem Endkunden. Diese Netzentgelte sind in drei verschiedene Tarifstufen unterteilt. Zu vom VNB festgelegten Zeiten sind diese je nach Uhrzeit höher (HT = Hochlasttarifstufe) niedriger (NT = Niedriglasttarifstufe) oder wie zum bisherigen Standard (ST = Standardtarifstufe). Die Standardtarifstufe ist der Preis, den man bisher ohne Modul 3 als Netzentgelt entrichtet hat.
 
 Durch diese Unterteilung ergeben sich nun drei verschiedene Netzentgelte, welche sich auf mehrere Zeitslots am Tag verteilen. Jeder Netzbetreiber kann diese Zeitfenster selbst festlegen. In der Regel werden die variablen Netzentgelte nicht in allen Monaten gewährt sondern nur in bestimmten Quartalen.
@@ -73,6 +71,6 @@ Mittels Home Assistant können nun wie bereits im ersten Teil Helfer erstellt we
 | `sensor.octopus_verbrauch_helfer_tageswerte_standard` | Octopus Verbrauch Tag Standard  
 | `sensor.previous_accumulative_consumption_electricity_<zähler-id>_a_<kundennummer>` | Octopus Verbrauch Vortag Go + Standard 
 
-Übersichtsseite in Home Assistant um sich einen schnellen Überblick über die Werte zu verschaffen:  
-![alt text](https://github.com/TRON4R/Octopus-Energy-Exporte-via-Home-Assistant/blob/main/files/pic_HA_card.png "Logo Title Text 1")  
+Zusätzlich kann man Übersichtsseite in Home Assistant erstellen um sich einen schnellen Überblick über die Werte zu verschaffen:  
+![alt text](https://github.com/TRON4R/Octopus-Energy-Exporte-via-Home-Assistant/blob/main/files/pic_HA_card.png)  
 Der [YAML Code](https://github.com/TRON4R/Octopus-Energy-Exporte-via-Home-Assistant/blob/main/HA%20cards/%C3%9Cbersicht%20Tarifstufen) kann in ein Dashboard eingefügt werden.  
