@@ -1,4 +1,4 @@
-## 1. Automation täglicher Export des Stromverbrauches via Octopus API
+1. Automation täglicher Export des Stromverbrauches via Octopus API
 
 Ich habe mir gerade in Home Assistant eine Automation geschrieben, welche automatisch ein Google Sheet befüllt.  
 Und zwar landen da die folgenden Daten drin:  
