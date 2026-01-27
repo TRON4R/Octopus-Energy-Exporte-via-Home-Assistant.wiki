@@ -2,7 +2,9 @@
 
 Wer das Modul 3 nach $ 14a EnWG aktiviert hat, der profitiert von variablen Netztentgelten. Diese verrechnet der Netzbetreiber (VNB) über den Stromanbieter (Lieferanten) mit dem Endkunden. Diese Netzentgelte sind in drei verschiedene Tarifstufen unterteilt. Zu vom VNB festgelegten Zeiten sind diese je nach Uhrzeit höher (HT = Hochlasttarifstufe) niedriger (NT = Niedriglasttarifstufe) oder wie zum bisherigen Standard (ST = Standardtarifstufe). Die Standardtarifstufe ist der Preis, den man bisher ohne Modul 3 als Netzentgelt entrichtet hat.
 
-Durch diese Unterteilung ergeben sich nun drei verschiedene Strompreise welche sich auf mehrere Zeitslots am Tag verteilen. Jeder Netzbetreiber kann diese Zeitslots selbst festlegen. In der Regel werden die variablen Netzentgelte nicht in allen Monaten gewährt sondern nur in bestimmten Quartalen.
+Durch diese Unterteilung ergeben sich nun drei verschiedene Netzentgelte, welche sich auf mehrere Zeitslots am Tag verteilen. Jeder Netzbetreiber kann diese Zeitfenster selbst festlegen. In der Regel werden die variablen Netzentgelte nicht in allen Monaten gewährt sondern nur in bestimmten Quartalen.
+
+Nimmt man nun folgende fiktive Netzentgelte und Zeiträume an, erhält man die folgende Tabelle.
 
 | Tarifstufe   | Zeitraum           | Netzentgelt (ct/kWh)  |
 | ------------- |-------------|:-------------:|
@@ -14,9 +16,9 @@ Durch diese Unterteilung ergeben sich nun drei verschiedene Strompreise welche s
 | Hochlasttarifstufe (HT)      | 07:45 - 12:15      |   9,97 |
 | | 16:15 - 18:45 |
 
-Hat man nun zusätzlich noch den intelligent Go Tarif von Octopus abgeschlossen, kommt noch ein weiterer Strompreis hinzu, welcher sich aus den Netzentgelten und dem  iGo Strompreis in den Nachtstunden zusammensetzt.
+Aus dieser Tabelle ergeben sich drei unterschiedliche Strompreise am Tag. Dadurch ergeben sich Preise ober- und unterhalb des eigentlich abgeschlossenen Strompreises.
 
-Der Arbeitspreis setzt sich aus dem Octopus Strompreis und dem variablen Netzentgelt der jeweiligen Tarifstufe zusammen. Dadurch ergeben sich Preise ober- und unterhalb des eigentlich abgeschlossenen Strompreises.
+Hat man nun zusätzlich z.B. den intelligent Go Tarif bei Octopus abgeschlossen, hatte man ja bereits vor der Aktivierung des Modul 3 zwei Strompreise am Tag.  
 
 Hier mal ein Beispiel: 
 | Zeitraum | Arbeitspreis (ct/kWh) | Octopus Tarifoption
@@ -50,9 +52,9 @@ Q2 & Q3: keine Anwendung Modul 3
 | 00:00-05:00 | 16,33 | iGo
 | 05:00-00:00 | 29,36 | Standard
 
-Somit ergeben sich sieben Zeitslots mit vier unterschiedlichen Arbeitspreisen in den Quartalen 1 und 4. Wer hier eine Monatsrechnung nachprüfen will, steht also vor einer großen Aufgabe.
+Somit ergeben sich sieben Zeiten mit vier unterschiedlichen Arbeitspreisen in den Quartalen 1 und 4. Wer hier seine Monatsrechnung nachvollziehen will, steht also vor einer großen Aufgabe.
 
-Mittels Home Assistant können nun wie bereits im ersten Teil Helfer erstellt werden, die den Tag in die einzelnen Zeitslots unterteilen. Diese Helfer erfassen den Verbrauch eines vorhandenen Energiemessgerätes, wie z.B. einem Shelly Pro3EM oder einem Tibber Pulse.
+Mittels Home Assistant können nun wie bereits im ersten Teil Helfer erstellt werden, die den Tag in die einzelnen Zeitslots unterteilen. Diese Helfer erfassen den Verbrauch eines beliebigen vorhandenen Energiemessgerätes, wie z.B. einem Shelly Pro 3EM oder eineS Tibber Pulse.
 
 [Automationen/Octopus Verbrauchszähler umschalten (Modul 3)](https://github.com/TRON4R/Octopus-Energy-Exporte-via-Home-Assistant/blob/main/Automationen/Octopus%20Verbrauchsz%C3%A4hler%20umschalten)  
 
