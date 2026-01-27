@@ -1,4 +1,4 @@
-## 2. Automation täglicher Export Verbräuche variabler Netzentgelte (Modul 3) via Verbrauchszähler
+2. Automation täglicher Export Verbräuche variabler Netzentgelte (Modul 3) via Verbrauchszähler
 
 Wer das Modul 3 nach $ 14a EnWG aktiviert hat, der profitiert von variablen Netztentgelten. Diese verrechnet der Netzbetreiber (VNB) über den Stromanbieter (Lieferanten) mit dem Endkunden. Diese Netzentgelte sind in drei verschiedene Tarifstufen unterteilt. Zu vom VNB festgelegten Zeiten sind diese je nach Uhrzeit höher (HT = Hochlasttarifstufe) niedriger (NT = Niedriglasttarifstufe) oder wie zum bisherigen Standard (ST = Standardtarifstufe). Die Standardtarifstufe ist der Preis, den man bisher ohne Modul 3 als Netzentgelt entrichtet hat.
 
