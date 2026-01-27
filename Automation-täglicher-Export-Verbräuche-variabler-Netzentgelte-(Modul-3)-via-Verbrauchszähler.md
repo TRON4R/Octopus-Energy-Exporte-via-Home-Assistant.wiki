@@ -71,6 +71,6 @@ Mittels Home Assistant können nun wie bereits im ersten Teil Helfer erstellt we
 | `sensor.octopus_verbrauch_helfer_tageswerte_standard` | Octopus Verbrauch Tag Standard  
 | `sensor.previous_accumulative_consumption_electricity_<zähler-id>_a_<kundennummer>` | Octopus Verbrauch Vortag Go + Standard 
 
-Zusätzlich kann man Übersichtsseite in Home Assistant erstellen um sich einen schnellen Überblick über die Werte zu verschaffen:  
+Zusätzlich kann man eine Übersichtsseite in Home Assistant erstellen um sich einen schnellen Überblick über die Werte zu verschaffen:  
 ![alt text](https://github.com/TRON4R/Octopus-Energy-Exporte-via-Home-Assistant/blob/main/files/pic_HA_card.png)  
 Der [YAML Code](https://github.com/TRON4R/Octopus-Energy-Exporte-via-Home-Assistant/blob/main/HA%20cards/%C3%9Cbersicht%20Tarifstufen) kann in ein Dashboard eingefügt werden.  
