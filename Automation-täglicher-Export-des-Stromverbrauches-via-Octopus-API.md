@@ -54,26 +54,26 @@ Octopus Verbrauch Helfer Go (Entitäts-ID: sensor.octopus_verbrauch_helfer_go)
 
 Wie man in der YAML sieht, sind das bei mir noch zwei Verbrauchszähler-Helfer mehr, weil ich als vorsichtiger Mensch gleich noch neben dem dauerhaft kumulierenden Zähler einen Tageszähler und einen Monatszähler haben wollte, die sich dann automatisch am Tagesende und Monatsende resetten.
 
-Die legst Du im Prinzip genauso an, wie oben den ersten Helfer, aber stellst dann noch im Feld "_Zyklus der Zählerrückstellung_" anstelle von "_Kein Zyklus"_ entsprechend beim Tageszähler _"Täglich"_ und beim Monatszähler _"Monatlich"_ ein. Dann springen die jeweils um Mitternacht am Tagesende bzw. Monatsende immer automatisch auf 0 zurück und Du hast eine schöne Reihe an Tageswerten und Monatswerten ohne nochmal irgendwie den kumulierenden Zähler mit zwei Abfragen und Subtraktion von Anfangswert vom Endwert bemühen zu müssen. Als Namen entsprechend "Oktopus Verbrauch Helfer Tageswerte" und "Oktopus Verbrauch Helfer Monatswerte" verwenden oder den Entitäts-Namen im YAML-Code anpassen.
+Die legst Du im Prinzip genauso an, wie oben den ersten Helfer, aber stellst dann noch im Feld "_Zyklus der Zählerrückstellung_" anstelle von "_Kein Zyklus"_ entsprechend beim Tageszähler _"Täglich"_ und beim Monatszähler _"Monatlich"_ ein. Dann springen die jeweils um Mitternacht am Tagesende bzw. Monatsende immer automatisch auf 0 zurück und Du hast eine schöne Reihe an Tageswerten und Monatswerten ohne nochmal irgendwie den kumulierenden Zähler mit zwei Abfragen und Subtraktion von Anfangswert vom Endwert bemühen zu müssen. Als Namen entsprechend _"Oktopus Verbrauch Helfer Tageswerte"_ und _"Oktopus Verbrauch Helfer Monatswerte_" verwenden oder den Entitäts-Namen im YAML-Code anpassen.
 
-Damit hast Du im Prinzip auch alles, was neben der [[text](url)](https://github.com/thecem/octopus_germany) von [text](https://github.com/thecem) zur Datenerfassung erst einmal notwendig ist. Der Rest ist dann ein täglicher Export der gesammelten Daten in eine CSV oder ein Google Sheet oder eine sonstige Tabelle Deiner Wahl.
+Damit hast Du im Prinzip auch alles, was neben der [[Octopus Germany Integration](url)](https://github.com/thecem/octopus_germany) von [thecem](https://github.com/thecem) zur Datenerfassung notwendig ist. Der Rest ist dann ein täglicher Export der gesammelten Daten in eine CSV, ein Google Sheet oder eine sonstige Tabelle Deiner Wahl.
 
 Ich persönlich mag Google Sheets, weil die überall verfügbar sind und man kein Excel installiert haben muss und >90% der Aufgaben darin genauso gut erledigt werden können.
 
 Und in HA gibt es auch eine schöne Integration, die beim ersten Mal zwar etwas fummelig einzurichten ist, aber dann HA die Möglichkeit gibt, Dokumente für einen zu erstellen und zu füllen. Ich habe dafür natürlich nicht meinen Haupt-Google-Account genommen, sondern den Google-Account, den wir für einen unwichtigen Android-Fernseher anlegen mussten (und dann meinem Hauptuser wiederum Zugriffsrechte auf diese Dokumente gegeben).
 Aber das kann natürlich jeder handhaben, wie er oder sie möchte und des dem persönlichen Risikogeschmack und -bewusstsein entspricht.
 
-Den nachfolgenden Code dann einfach wieder als YAML-Code in eine neue Automation einbauen. Der erledigt dann den täglichen Export der Daten in ein per Token hinter `config_entry:` vernüpftes Google Sheet.
+Den nachfolgenden Code dann einfach wieder als YAML-Code in eine neue Automation einbauen. Der erledigt dann den täglichen Export der Daten in ein per Token hinter `config_entry:` verknüpftes Google Sheet.
 
-Wie man die Google Sheet Integration ans Laufen bekommt, ist wie gesagt beim ersten Mal etwas Gefummel mit API-Freischaltungen und Tokens hin- und herkopieren. Das erklärt einem aber eine KI wie Gemini ziemlich gut (ist ja schließlich auch von Google).
+Wie man die Google Sheet Integration ans Laufen bekommt, ist wie gesagt beim ersten Mal etwas Gefummel mit API-Freischaltungen und Tokens hin- und herkopieren. Das erklärt einem aber eine KI wie Gemini ziemlich gut (ist ja schließlich auch von Google 😄) und hilft einem auch dabei, wenn es bei irgendeinem der notwendigen Schritte mal haken sollte.
 
-Man sollte nur nicht auf die KI reinfallen und das "Projekt" (ein solches muss man für eine Google API-Freigabe anlegen) nicht aus dem Testmodus herausnehmen, denn dann läuft der Token nach einer Woche ab. Ich hatte Gemini 3 Pro explizit danach befragt und das halluzinierte dann was von angeblich erforderlichen Testfreigaben des Projektes durch Google und deswegen wäre der Testmodus völlig ausreichend. Das war beides Käse, wie ich nach 7 Tagen festgestellt habe, als der Export plötzlich stoppte. Und es hat auch nicht die ganze Welt Zugriff auf Dein Projekt, wie die Warnungen von Google suggerieren, sondern nur Leute, die den API-Integrationsprozess durchlaufen haben (dazu braucht man Deine Zugangsdaten) und die Tokens bekommen haben.
+Man sollte nur nicht auf die KI reinfallen und das "Projekt" (ein solches muss man für eine Google API-Freigabe anlegen) nicht aus dem Testmodus herausnehmen, denn dann läuft der gerade eingerichtete Token nach nur einer Woche ab. Ich hatte Gemini 3 Pro explizit danach befragt und das halluzinierte dann was von angeblich erforderlichen Testfreigaben des Projektes durch Google und deswegen wäre der Testmodus völlig ausreichend. Das war beides Käse, wie ich nach 7 Tagen festgestellt habe, als der Export plötzlich stoppte. Und es hat auch nicht die ganze Welt Zugriff auf Dein Projekt, wie die Warnungen von Google suggerieren, sondern nur Leute, die den API-Integrationsprozess durchlaufen und die Tokens bekommen haben (dazu braucht man dann aber wiederum Deine Zugangsdaten, d.h. Du behältst die volle Kontrolle darüber, wer Dein Google Sheet beschreiben darf und wer nicht).
 
 [Automationen/Export: Täglicher Stromvergleich zu Google Sheets](https://github.com/TRON4R/Octopus-Energy-Exporte-via-Home-Assistant/blob/main/Automationen/Export%3A%20T%C3%A4glicher%20Stromvergleich%20zu%20Google%20Sheets)  
 
 Achtung:
-Unbedingt checken, dass die Entitätsnamen in diesem Script auch identisch zu Deinen Entitätsnamen sind. Also Deine Tageswert-Entität auch `sensor.octopus_verbrauch_helfer_tageswerte_go` heißt. Oder halt hier im Skript dann die Entitätsnamen anpassen.
-Und natürlich auch den Entitätsnamen `sensor.previous_accumulative_consumption_electricity_1-zähler-id_a_octo-kundenummer` durch den Namen Deiner entsprechenden Entität ersetzen. Sprich Deine Zählernummer und Kundennummer von OE dort eintragen.
+Unbedingt checken, dass die Entitäts-Namen in diesem Script auch identisch zu Deinen Entitäts-Namen sind. Also Deine Tageswert-Entität auch `sensor.octopus_verbrauch_helfer_tageswerte_go` heißt. Oder halt hier im Skript dann die Entitäts-Namen anpassen.
+Und natürlich auch den Entitäts-Namen `sensor.previous_accumulative_consumption_electricity_1-zähler-id_a_octo-kundenummer` durch den Namen Deiner entsprechenden Entität ersetzen. Sprich Deine Zählernummer und Kundennummer von OE dort eintragen.
 
 Das Skript legt dann beim ersten Mal in dem Google Sheet automatisch die Überschriften für die Spalten an. Die zusätzliche Spalten im Screenshot von mir habe ich händisch ins Google Sheet eingefügt. Simple Differenzen oder die Anzeige von Prozentwerten sollte ja jeder selbst hinbekommen.
 Die erste von der Integration ebenfalls automatisch angelegte Spalte auf keinen Fall löschen (auch wenn sie doof aussieht). Aber dann hört die Integration auf zu funktionieren.
@@ -84,10 +84,21 @@ Aber man kann das alles auch gut testen, bevor man es dann in die Produktion ent
 Einfach zu einem beliebigen Zeitpunkt die Automation manuell in HA starten und dann schreibt sie die aktuellen Werte in die nächste freie Zeile im Sheet. Das kann man hinterher wieder löschen, da die Werte vor 11 Uhr am Morgen keinen Sinn machen, weil Octopus da die Vortagesstromverbrauchswerte noch nicht in der API aktualisiert hat.
 
 
-Entitäten:  
-Octopus Verbrauch des Vortages: `sensor.previous_accumulative_consumption_electricity_<zähler-id>_a_<kundennummer>`
+Entitäten:
+- Octopus Verbrauch des Vortages: `sensor.previous_accumulative_consumption_electricity_<zähler-id>_a_<kundennummer>`
+ (wird erstellt durch die Installation der Octopus Germany Integration)
+- Verbrauchs-Entität bei Huawei-Wechselrichtern: sensor.huawei_smartmeter_verbrauch 
+ (die heißt bei anderen Herstellern natürlich anders)
+
+Die folgenden drei Entitäten werden alle automatisch durch das Anlegen des _Verbrauchszählers_ erstellt:
+- Octopus Verbrauch Helfer (Entitäts-ID: select.octopus_verbrauch_helfer)
+- Octopus Verbrauch Helfer Standard (Entitäts-ID: sensor.octopus_verbrauch_helfer_standard)
+- Octopus Verbrauch Helfer Go (Entitäts-ID: sensor.octopus_verbrauch_helfer_go)
+
+
+---
 
 `<zähler-id>` = Zählernummer | Beispiel: 1LGZ0012345678  
-`<kundennummer>` = Octopus Kundennummer | Beispiel:A-E2CA1234
+`<kundennummer>` = Octopus Kundennummer | Beispiel: E2CA1234
 
-[Google Sheets template](https://docs.google.com/spreadsheets/d/1x4wQZoPW6zFzVKjM5QcbW7V8iw4dz5Z-hDhKgYi0gLY/edit?gid=377757050#gid=377757050)  
+[Google Sheets Beispiel Template](https://docs.google.com/spreadsheets/d/1x4wQZoPW6zFzVKjM5QcbW7V8iw4dz5Z-hDhKgYi0gLY/edit?gid=377757050#gid=377757050)  
