@@ -87,6 +87,6 @@ Entitäten:
 Octopus Verbrauch des Vortages: `sensor.previous_accumulative_consumption_electricity_<zähler-id>_a_<kundennummer>`
 
 `<zähler-id>` = Zählernummer | Beispiel: 1LGZ0012345678  
-`<kundennummer>` = Octopus Kundennummer | Beispiel:E2CA1234
+`<kundennummer>` = Octopus Kundennummer | Beispiel:A-E2CA1234
 
 [Google Sheets template](https://docs.google.com/spreadsheets/d/1x4wQZoPW6zFzVKjM5QcbW7V8iw4dz5Z-hDhKgYi0gLY/edit?gid=377757050#gid=377757050)  
