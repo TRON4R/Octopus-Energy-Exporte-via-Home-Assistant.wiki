@@ -75,4 +75,5 @@ Zusätzlich kann man eine Übersichtsseite in Home Assistant erstellen um sich e
 ![alt text](https://github.com/TRON4R/Octopus-Energy-Exporte-via-Home-Assistant/blob/main/files/pic_HA_card.png)  
 Der [YAML Code](https://github.com/TRON4R/Octopus-Energy-Exporte-via-Home-Assistant/blob/main/HA%20cards/%C3%9Cbersicht%20Tarifstufen) kann in ein Dashboard eingefügt werden.  
 
-**An dieser Stelle herzlichen Dank an [Sebastian-ninety](https://github.com/Sebastian-ninety), ohne den dieses Repository vermutlich nicht gestartet wäre und der den Code und den Text für diese Automation geschrieben hat.**
+---
+An dieser Stelle herzlichen Dank an [Sebastian-ninety](https://github.com/Sebastian-ninety), ohne den dieses Repository vermutlich nicht gestartet wäre und der den Code und den Text für diese Automation geschrieben hat.
